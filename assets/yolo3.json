@@ -1,0 +1,42 @@
+[
+  {
+    "output": "yolo-run.jpg",
+    "input": "yolo-input.png",
+    "label": "dog-cycle-car.png · 保留 3 项检测",
+    "detections": [
+      {
+        "class_id": 1,
+        "confidence": 0.9937,
+        "box_xyxy": [
+          87,
+          104,
+          453,
+          336
+        ],
+        "class_name": "bicycle"
+      },
+      {
+        "class_id": 7,
+        "confidence": 0.883503,
+        "box_xyxy": [
+          372,
+          69,
+          542,
+          131
+        ],
+        "class_name": "truck"
+      },
+      {
+        "class_id": 16,
+        "confidence": 0.999602,
+        "box_xyxy": [
+          98,
+          178,
+          253,
+          420
+        ],
+        "class_name": "dog"
+      }
+    ]
+  }
+]

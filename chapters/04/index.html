@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第四章 深度目标检测与实例分割 · 计算机视觉课程</title>
+<style>
+:root{--ink:#142543;--muted:#536581;--blue:#214cba;--line:#dce4f2;--paper:#fff;--bg:#f5f8fe}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--blue);text-underline-offset:.22em}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ef9638;outline-offset:4px}
+header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}.bar{max-width:1360px;padding:13px clamp(16px,4vw,56px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{color:var(--ink);font-weight:750;text-decoration:none}.brand span{display:inline-grid;place-items:center;background:var(--blue);color:white;border-radius:9px;width:36px;height:36px;margin-right:10px;font-size:13px}.topnav{display:flex;gap:18px}.topnav a{font-size:14px;text-decoration:none}
+.layout{max-width:1360px;margin:auto;padding:34px clamp(16px,4vw,56px) 60px;display:grid;grid-template-columns:195px minmax(0,1fr);gap:36px}.side{position:sticky;top:100px;align-self:start;border-right:1px solid var(--line);padding:12px 16px 12px 0}.side strong{display:block;margin:0 12px 13px;font-size:14px;color:var(--muted)}.side a{display:block;text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:8px;font-size:14px}.side a:hover,.side a[aria-current]{color:var(--blue);background:#e6edff}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:28px;padding:clamp(22px,4vw,42px);background:#eaf1ff;border:1px solid #d6e3ff;border-radius:22px}.eyebrow{font-size:14px;letter-spacing:.08em;font-weight:750;color:var(--blue)}h1{font-size:clamp(40px,6vw,72px);line-height:1.09;margin:8px 0 17px;letter-spacing:-.045em}h2{font-size:clamp(24px,4vw,34px);line-height:1.3;margin:0 0 16px}h3{line-height:1.45;margin:0 0 8px}p{margin:0 0 12px}p:last-child{margin-bottom:0}.hero p{color:#354966}.hero figure{margin:0}.hero img{width:100%;display:block;border-radius:12px}.hero figcaption,.source{font-size:13px;color:var(--muted);margin-top:7px}.action{display:inline-block;margin-top:8px;border-radius:8px;padding:8px 15px;background:var(--blue);color:white;font-weight:650;text-decoration:none}
+section{margin-top:22px;padding:clamp(17px,4vw,32px);border:1px solid var(--line);background:white;border-radius:17px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}.card{background:#f5f8ff;border:1px solid #e4ebf9;border-radius:12px;padding:15px}.tag{font-size:14px;color:var(--blue);font-weight:700}.formula{padding:12px 15px;background:#edf3ff;border-left:3px solid #3b6bd9;border-radius:5px;margin:12px 0}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}caption{text-align:left;font-weight:700;padding-bottom:6px}td,th{padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf3ff}li+li{margin-top:5px}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs button,.reset{padding:6px 12px;border-radius:8px;border:1px solid #bbcbe9;background:white;color:var(--blue)}.tabs [aria-pressed=true]{background:var(--blue);color:#fff}.demo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(180px,1fr);gap:17px;align-items:start}.demo canvas{display:block;width:100%;height:auto;border-radius:10px;background:#edf3fe;touch-action:pan-y}.demo canvas.drag-enabled{touch-action:none;cursor:grab}.controls{padding:13px;background:#f5f8ff;border-radius:10px}.controls label{display:block;font-size:14px;font-weight:700}.controls input{width:100%;accent-color:var(--blue)}.metric{font-size:20px;font-weight:760;margin-bottom:8px}.controls .source{margin-bottom:10px}.lab-links{display:flex;flex-wrap:wrap;gap:8px 18px}.footer{margin-top:22px;color:var(--muted);font-size:14px}
+@media(max-width:940px){.layout{grid-template-columns:150px minmax(0,1fr);gap:19px}.hero{gap:16px;padding:23px}}
+@media(max-width:720px){.layout{display:block;padding-top:14px}.side{position:static;border:0;display:flex;gap:4px;overflow:auto;padding:0 0 13px}.side strong{display:none}.side a{white-space:nowrap}.hero{grid-template-columns:1fr 1fr}.demo{grid-template-columns:1fr}}
+@media(max-width:520px){.hero,.grid{grid-template-columns:1fr}.hero img{max-height:235px;object-fit:contain;background:white}.topnav{gap:8px}.brand span{margin-right:5px}.bar{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.demo-links{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:13px}
+.demo-link{display:inline-block;padding:4px 10px;border-radius:6px;background:#e5edff;color:#214cba;font-weight:650;font-size:14px;text-decoration:none}
+.demo-link:hover{text-decoration:underline}
+.lab-demo{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.lab-demo:target{border-color:var(--blue);box-shadow:0 0 0 2px #e5edff}
+.lab-demo .tabs{flex-wrap:wrap}
+.lab-stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:15px;margin-bottom:12px}
+.lab-stage canvas{width:100%;height:auto;background:#eef3fc;border-radius:8px}
+@media(max-width:600px){.lab-stage{grid-template-columns:1fr}}
+</style><style>
+.course-header{position:sticky;top:0;z-index:10;background:white;border-bottom:1px solid #dce4f2;padding:0}
+.course-header nav{display:flex;gap:6px;align-items:center;overflow-x:auto;max-width:1360px;margin:auto;padding:9px 16px}
+.course-header a{flex:none;white-space:nowrap;padding:6px 10px;border-radius:7px;font-size:14px;color:#214cba;text-decoration:none}
+.course-header a[aria-current],.course-header a:hover{background:#e5edff}
+.course-return{display:block;max-width:1000px;margin:0 auto;padding:12px 18px 0}
+</style>
+</head>
+<body id="top">
+<link rel="stylesheet" href="../../assets/course-refinements.css"><link rel="stylesheet" href="../../assets/course-ui.css"><header class="course-header"><nav aria-label="全站导航"><a class="course-brand" href="../../index.html" aria-label="计算机视觉课程首页"><span class="course-monogram">CV</span><span class="course-brand-name">计算机视觉<small>VISUAL COMPUTING</small></span></a><a href="../../index.html">首页</a><a href="../01/index.html">第一章</a><a href="../02/index.html">第二章</a><a href="../03/index.html">第三章</a><a href="index.html" aria-current="page">第四章</a><a href="../05/index.html">第五章</a><a href="../06/index.html">第六章</a></nav></header>
+<div class="layout">
+<nav class="side" aria-label="章节目录"><strong>第 4 章 · 章节目录</strong><a href="#overview">4.1 检测与实例分割</a><a href="#deep">4.2 检测架构与模型</a><a href="#interactive">IoU 与 NMS</a><a href="#labs">上机实验</a></nav>
+<main>
+<div class="hero">
+<div><div class="eyebrow">第四章 · OBJECT DETECTION</div><h1>深度目标检测与实例分割</h1><p>一张图片里有什么，它们在哪里？从边界框开始，理解检测器如何找出每个目标。</p><a class="action" href="#overview">开始学习</a></div>
+<figure><img src="../../labs/results/yolo3-2.webp" width="602" height="452" alt="YOLOv3 在庭院照片中框出狗、自行车和远处的白色车辆"><figcaption>YOLOv3 实验检测结果</figcaption></figure>
+</div>
+<section><h2>本章学习目标</h2><p>理解边界框、IoU、NMS 与 AP；比较两阶段和单阶段检测；区分预训练推理与训练流程验证。</p></section><section id="overview"><h2>4.1 检测与实例分割</h2><p>检测器对一张图像输出一组预测，每一项包含类别、边界框和分数。分类给整张图分配标签，检测给每个目标定位，实例分割还会标出每个实例的像素范围。</p>
+<div class="grid"><div class="card"><h3>边界框与锚框</h3><p>边界框可用两个角点 (x₁, y₁, x₂, y₂) 表示，也可以用中心与宽高 (cₓ, cᵧ, w, h) 表示。以角点坐标为例，w = x₂ − x₁，cₓ = (x₁ + x₂) / 2。锚框是预设大小和宽高比的参考框，模型可以学习从参考框到目标框的偏移。</p></div><div class="card"><h3>IoU 与后处理</h3><p>IoU 衡量框的重叠程度。NMS 先选取当前得分最高的框，再抑制与它重叠过大的同类框，重复直到处理完候选。置信度阈值筛掉低分预测，NMS 的 IoU 阈值控制去重强度。</p></div></div>
+<div class="formula"><strong>IoU = 交集面积 ÷ 并集面积</strong><br>两个框的面积分别为 80 和 60，重叠面积为 40，则 IoU = 40 ÷ (80 + 60 − 40) = 0.40。</div>
+<p><strong>怎么看检测效果？</strong> 在验证集上按指定 IoU 阈值把同类预测框与真实框匹配，再用精确率和召回率计算 AP。mAP 对各类别 AP 取平均，评价时还需要说明使用了哪些 IoU 阈值。</p></section>
+
+<section id="deep"><h2>4.2 检测架构与模型</h2><p>两阶段检测先产生候选区域，再对候选进行分类和位置回归。单阶段检测直接根据特征图预测类别和边界框。</p><figure class="cv-figure" id="diagram-detectors"><div class="cv-figure-heading"><span>图解</span><h3>先生成候选，还是直接预测？</h3></div><div class="cv-detector"><div class="cv-model-tag">Faster R-CNN / Mask R-CNN</div><div class="cv-route-list"><div><span>输入图像</span><em>→</em><span>骨干＋共享特征</span><em>→</em><span>RPN 候选区域</span><em>→</em><span>RoI 特征</span></div></div><div class="cv-heads"><div><b>分类分支</b><span>这是什么？</span><small>类别与分数</small></div><div><b>框回归分支</b><span>具体在哪里？</span><small>精修矩形框</small></div><div class="cv-mask-head"><b>掩膜分支</b><span>轮廓是什么？</span><small>Mask R-CNN 新增</small></div></div></div><div class="cv-detector"><div class="cv-model-tag">YOLOv3</div><div class="cv-route-list"><div><span>输入图像</span><em>→</em><span>Darknet-53</span><em>→</em><span>三个尺度的直接预测</span><em>→</em><span>解码＋筛选＋NMS</span></div></div><div class="cv-scales"><div><svg class="cv-drawing cv-yolo-grid" viewBox="0 0 240 240" role="img" aria-label="13乘13的真实网格密度示意，网格线精确划分为13行13列" xmlns="http://www.w3.org/2000/svg"><title>13×13 预测网格</title><rect x="29" y="14" width="182" height="182" rx="0" fill="#f0f6f9" stroke="#8baac2"/><path d="M43.000 14 V196 M29 28.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M57.000 14 V196 M29 42.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M71.000 14 V196 M29 56.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M85.000 14 V196 M29 70.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M99.000 14 V196 M29 84.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M113.000 14 V196 M29 98.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M127.000 14 V196 M29 112.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M141.000 14 V196 M29 126.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M155.000 14 V196 M29 140.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M169.000 14 V196 M29 154.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M183.000 14 V196 M29 168.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M197.000 14 V196 M29 182.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><rect x="71.000" y="84.000" width="14.000" height="14.000" fill="#287d7b"/><text x="120" y="225" text-anchor="middle" font-family="system-ui,PingFang SC,sans-serif" font-size="16" fill="#284954">13×13</text></svg><span>较粗网格</span></div><div><svg class="cv-drawing cv-yolo-grid" viewBox="0 0 240 240" role="img" aria-label="26乘26的真实网格密度示意，网格线精确划分为26行26列" xmlns="http://www.w3.org/2000/svg"><title>26×26 预测网格</title><rect x="29" y="14" width="182" height="182" rx="0" fill="#f0f6f9" stroke="#8baac2"/><path d="M36.000 14 V196 M29 21.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M43.000 14 V196 M29 28.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M50.000 14 V196 M29 35.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M57.000 14 V196 M29 42.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M64.000 14 V196 M29 49.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M71.000 14 V196 M29 56.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M78.000 14 V196 M29 63.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M85.000 14 V196 M29 70.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M92.000 14 V196 M29 77.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M99.000 14 V196 M29 84.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M106.000 14 V196 M29 91.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M113.000 14 V196 M29 98.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M120.000 14 V196 M29 105.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M127.000 14 V196 M29 112.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M134.000 14 V196 M29 119.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M141.000 14 V196 M29 126.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M148.000 14 V196 M29 133.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M155.000 14 V196 M29 140.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M162.000 14 V196 M29 147.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M169.000 14 V196 M29 154.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M176.000 14 V196 M29 161.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M183.000 14 V196 M29 168.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M190.000 14 V196 M29 175.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M197.000 14 V196 M29 182.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><path d="M204.000 14 V196 M29 189.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.8"/><rect x="78.000" y="84.000" width="7.000" height="7.000" fill="#287d7b"/><text x="120" y="225" text-anchor="middle" font-family="system-ui,PingFang SC,sans-serif" font-size="16" fill="#284954">26×26</text></svg><span>中等网格</span></div><div><svg class="cv-drawing cv-yolo-grid" viewBox="0 0 240 240" role="img" aria-label="52乘52的真实网格密度示意，网格线精确划分为52行52列" xmlns="http://www.w3.org/2000/svg"><title>52×52 预测网格</title><rect x="29" y="14" width="182" height="182" rx="0" fill="#f0f6f9" stroke="#8baac2"/><path d="M32.500 14 V196 M29 17.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M36.000 14 V196 M29 21.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M39.500 14 V196 M29 24.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M43.000 14 V196 M29 28.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M46.500 14 V196 M29 31.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M50.000 14 V196 M29 35.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M53.500 14 V196 M29 38.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M57.000 14 V196 M29 42.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M60.500 14 V196 M29 45.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M64.000 14 V196 M29 49.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M67.500 14 V196 M29 52.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M71.000 14 V196 M29 56.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M74.500 14 V196 M29 59.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M78.000 14 V196 M29 63.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M81.500 14 V196 M29 66.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M85.000 14 V196 M29 70.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M88.500 14 V196 M29 73.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M92.000 14 V196 M29 77.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M95.500 14 V196 M29 80.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M99.000 14 V196 M29 84.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M102.500 14 V196 M29 87.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M106.000 14 V196 M29 91.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M109.500 14 V196 M29 94.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M113.000 14 V196 M29 98.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M116.500 14 V196 M29 101.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M120.000 14 V196 M29 105.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M123.500 14 V196 M29 108.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M127.000 14 V196 M29 112.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M130.500 14 V196 M29 115.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M134.000 14 V196 M29 119.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M137.500 14 V196 M29 122.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M141.000 14 V196 M29 126.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M144.500 14 V196 M29 129.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M148.000 14 V196 M29 133.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M151.500 14 V196 M29 136.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M155.000 14 V196 M29 140.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M158.500 14 V196 M29 143.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M162.000 14 V196 M29 147.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M165.500 14 V196 M29 150.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M169.000 14 V196 M29 154.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M172.500 14 V196 M29 157.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M176.000 14 V196 M29 161.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M179.500 14 V196 M29 164.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M183.000 14 V196 M29 168.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M186.500 14 V196 M29 171.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M190.000 14 V196 M29 175.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M193.500 14 V196 M29 178.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M197.000 14 V196 M29 182.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M200.500 14 V196 M29 185.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M204.000 14 V196 M29 189.000 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><path d="M207.500 14 V196 M29 192.500 H211" fill="none" stroke="#a6bfd4" stroke-width="0.65"/><rect x="81.500" y="84.000" width="3.500" height="3.500" fill="#287d7b"/><text x="120" y="225" text-anchor="middle" font-family="system-ui,PingFang SC,sans-serif" font-size="16" fill="#284954">52×52</text></svg><span>较细网格</span></div></div></div><figcaption>YOLOv3 的三组网格对应 416×416 输入示例；三个面板展示同一输入范围，内部实际划分为 13×13、26×26、52×52，绿色小格代表一个空间位置。它们是结构示意，不是检测热力图。Mask R-CNN 的分类、框回归与掩膜分支并行；掩膜不是把预测框涂满。</figcaption></figure>
+<div class="table-scroll" tabindex="0" role="region" aria-label="模型对照表"><table><caption>模型对照</caption><thead><tr><th scope="col">模型</th><th scope="col">关键改动</th><th scope="col">理解重点</th></tr></thead><tbody>
+<tr><th scope="row">R-CNN</th><td>选择性搜索生成候选，每个候选单独提取 CNN 特征</td><td>候选之间有大量重复卷积计算</td></tr>
+<tr><th scope="row">Fast R-CNN</th><td>整图共享特征，RoI Pooling 提取固定尺寸表示</td><td>候选仍由外部方法提供</td></tr>
+<tr><th scope="row">Faster R-CNN</th><td>RPN 在共享特征上预测候选区域</td><td>RPN 负责提议，检测头负责分类和精修</td></tr>
+<tr><th scope="row">Mask R-CNN</th><td>RoIAlign 减少坐标量化误差，增加掩膜分支</td><td>输出边界框、类别和逐实例掩膜</td></tr>
+
+<tr><th scope="row">YOLOv3</th><td>在三种尺度的特征图上进行基于锚框的预测</td><td>高分辨率特征图有利于保留小目标细节</td></tr>
+</tbody></table></div>
+<h3>Faster R-CNN：先提议，再精修</h3><p>骨干网络先提取整图特征。RPN 对参考框预测目标性分数和位置偏移，生成一批候选区域。第二阶段提取各区域的特征，判断类别并精修坐标。训练时，RPN 与第二阶段各有分类和边界框回归任务。</p>
+<h3>Mask R-CNN：给每个实例一个掩膜</h3><p>在 Faster R-CNN 的分类与边界框分支旁加入掩膜分支。RoIAlign 通过双线性插值读取区域特征，减少取整造成的位置偏差。若图中有两辆同类汽车，第三章的语义分割输出可把两车都标为「车」，Mask R-CNN 则为两辆车分别输出掩膜。</p>
+<h3>YOLOv3：在多个尺度上直接预测</h3><p>YOLOv3 使用 Darknet-53，并在三种尺度的特征图上预测边界框、目标性和类别。以 416×416 输入为例，检测图为 13×13、26×26 和 52×52。较细的网格便于定位小目标。后处理按分数筛选，再用 NMS 去除同一类别的重复框。</p>
+</section>
+
+<section id="interactive"><h2>动手理解 IoU 与 NMS</h2><p>移动预测框观察交并比，再切换到三个同类候选框，看看阈值如何改变去重结果。</p>
+<div class="tabs" role="group" aria-label="演示模式"><button id="iou-mode" aria-pressed="true">计算 IoU</button><button id="nms-mode" aria-pressed="false">运行 NMS</button></div>
+<div class="demo"><canvas id="stage" width="440" height="245" role="img" aria-label="蓝色真实框与橙色预测框。可用右侧滑块移动预测框。"></canvas>
+<div class="controls"><div id="iou-controls"><label for="x">预测框水平位置</label><input id="x" type="range" min="0" max="310" value="132"><label for="y">预测框垂直位置</label><input id="y" type="range" min="20" max="137" value="77"></div><div id="nms-controls" hidden><label for="threshold">NMS 阈值 <output id="threshold-value" for="threshold">0.50</output></label><input id="threshold" type="range" min="0" max="100" value="50"></div><div class="metric" id="metric" aria-live="polite"></div><p class="source" id="detail"></p><button class="reset" id="reset">重置当前演示</button></div></div>
+<noscript>请启用 JavaScript 后使用交互演示。</noscript></section>
+<section id="labs"><h2>上机实验</h2><p>查看上机 5 的算法分析、关键代码和实测结果。</p><div class="grid"><article class="card" id="faster"><div class="tag">上机 5 · 实验 1</div><h3>Faster R-CNN 目标检测</h3><a class="demo-link" href="../../labs/faster.html">查看实验</a></article><article class="card" id="mask"><div class="tag">上机 5 · 实验 2</div><h3>Mask R-CNN 实例分割</h3><a class="demo-link" href="../../labs/mask.html">查看实验</a></article><article class="card" id="yolo3"><div class="tag">上机 5 · 实验 3</div><h3>YOLOv3 目标检测</h3><a class="demo-link" href="../../labs/yolo3.html">查看实验</a></article></div></section>
+
+
+<footer class="footer"><a href="#top">返回章节顶部</a></footer>
+<section><h2>比较模型时保持哪些条件一致？</h2><p>速度与精度取决于主干、输入分辨率、数据、训练设置、推理硬件和评价协议。两阶段与单阶段描述的是处理结构，不能单凭阶段数断言某模型一定更准或更快。本章围绕 Faster R-CNN、Mask R-CNN 和 YOLOv3 展开。</p><p>IoU 的英文为 Intersection over Union。AP 需要结合精确率—召回率曲线与指定插值规则计算；mAP 比较还应注明类别、IoU 阈值和数据划分。</p></section><section id="self-check"><h2>本章自测</h2><details><summary>NMS 会把多个框平均为一个框吗？</summary><p>标准贪心 NMS 保留高分框并抑制高重叠低分框，不进行坐标平均。</p></details><details><summary>单批次 loss 下降是否证明 mAP 提高？</summary><p>不能。loss 是当前训练目标的数值，mAP 需要独立标注数据与一致的评价协议。</p></details></section><nav class="chapter-pager" aria-label="章节翻页"><a href="../03/index.html">← 上一章</a><a href="../../index.html">课程首页</a><a href="../05/index.html">下一章 →</a></nav><footer class="course-footnote"><span>CV · 计算机视觉</span><span>理解原理 · 观察结果 · 动手实践</span></footer></main></div>
+<script>
+const byId = id => document.getElementById(id);
+const stage = byId('stage');
+const ctx = stage.getContext('2d');
+const actual = {x:74,y:53,w:132,h:112};
+const candidates = [
+  {x:62,y:63,w:141,h:118,score:.94,name:'A'},
+  {x:92,y:80,w:141,h:118,score:.82,name:'B'},
+  {x:278,y:93,w:110,h:100,score:.71,name:'C'}
+];
+let mode = 'iou';
+let dragOffset;
+function intersection(a,b) {
+  const x = Math.max(a.x,b.x);
+  const y = Math.max(a.y,b.y);
+  return {x,y,w:Math.max(0,Math.min(a.x+a.w,b.x+b.w)-x),h:Math.max(0,Math.min(a.y+a.h,b.y+b.h)-y)};
+}
+function overlap(a,b) {
+  const inter = intersection(a,b);
+  const area = inter.w * inter.h;
+  return area / (a.w*a.h+b.w*b.h-area);
+}
+function suppress(boxes,threshold) {
+  const kept = [];
+  for (const box of [...boxes].sort((a,b)=>b.score-a.score)) {
+    if (kept.every(other=>overlap(other,box)<=threshold)) kept.push(box);
+  }
+  return kept;
+}
+function predicted() {
+  return {x:Number(byId('x').value),y:Number(byId('y').value),w:130,h:108};
+}
+function drawBox(box,color,label,dashed=false) {
+  ctx.strokeStyle=color;
+  ctx.fillStyle=color;
+  ctx.lineWidth=3;
+  ctx.setLineDash(dashed?[7,5]:[]);
+  ctx.strokeRect(box.x,box.y,box.w,box.h);
+  ctx.setLineDash([]);
+  ctx.font='bold 14px system-ui';
+  ctx.fillRect(box.x,box.y-20,ctx.measureText(label).width+12,20);
+  ctx.fillStyle='#fff';
+  ctx.fillText(label,box.x+6,box.y-5);
+}
+function render() {
+  ctx.clearRect(0,0,stage.width,stage.height);
+  ctx.fillStyle='#d1dff8';
+  for (let x=10;x<stage.width;x+=16) {
+    for (let y=10;y<stage.height;y+=16) ctx.fillRect(x,y,2,2);
+  }
+  if (mode==='iou') {
+    const pred = predicted();
+    const common = intersection(actual,pred);
+    const area = common.w*common.h;
+    const union = actual.w*actual.h + pred.w*pred.h - area;
+    ctx.fillStyle='#a8baff';
+    ctx.fillRect(common.x,common.y,common.w,common.h);
+    drawBox(actual,'#214cba','真实框');
+    drawBox(pred,'#a84c14','预测框');
+    byId('metric').textContent='IoU '+overlap(actual,pred).toFixed(3);
+    byId('detail').textContent='交集 '+area+' ÷ 并集 '+union+'（平方像素）';
+  } else {
+    const threshold = Number(byId('threshold').value)/100;
+    const kept = suppress(candidates,threshold);
+    byId('threshold-value').value=threshold.toFixed(2);
+    for (const box of candidates.filter(box=>!kept.includes(box))) drawBox(box,'#6c7688',box.name+' 抑制',true);
+    for (const box of kept) drawBox(box,'#214cba',box.name+' '+box.score.toFixed(2));
+    byId('metric').textContent='保留 '+kept.map(box=>box.name).join('、');
+    byId('detail').textContent='A 与 B 的 IoU 为 '+overlap(candidates[0],candidates[1]).toFixed(3)+'。当 IoU 大于阈值时，得分较低的 B 被抑制。';
+  }
+}
+function selectMode(next) {
+  mode=next;
+  const isIou=mode==='iou';
+  byId('iou-mode').setAttribute('aria-pressed',String(isIou));
+  byId('nms-mode').setAttribute('aria-pressed',String(!isIou));
+  byId('iou-controls').hidden=!isIou;
+  byId('nms-controls').hidden=isIou;
+  stage.classList.toggle('drag-enabled',isIou);
+  stage.setAttribute('aria-label',isIou?'蓝色真实框与橙色预测框。可用右侧滑块移动预测框。':'同一类别的三个候选框。虚线表示被 NMS 抑制。');
+  render();
+}
+function canvasPoint(event) {
+  const bounds=stage.getBoundingClientRect();
+  return {x:(event.clientX-bounds.left)*stage.width/bounds.width,y:(event.clientY-bounds.top)*stage.height/bounds.height};
+}
+stage.addEventListener('pointerdown',event=>{
+  if (mode!=='iou') return;
+  const point=canvasPoint(event);
+  const box=predicted();
+  if (point.x<box.x || point.y<box.y || point.x>box.x+box.w || point.y>box.y+box.h) return;
+  dragOffset={x:point.x-box.x,y:point.y-box.y,id:event.pointerId};
+  stage.setPointerCapture(event.pointerId);
+});
+stage.addEventListener('pointermove',event=>{
+  if (!dragOffset || dragOffset.id!==event.pointerId || mode!=='iou') return;
+  const point=canvasPoint(event);
+  byId('x').value=Math.round(point.x-dragOffset.x);
+  byId('y').value=Math.round(point.y-dragOffset.y);
+  render();
+});
+stage.addEventListener('lostpointercapture',()=>{dragOffset=undefined;});
+byId('iou-mode').addEventListener('click',()=>selectMode('iou'));
+byId('nms-mode').addEventListener('click',()=>selectMode('nms'));
+for (const id of ['x','y','threshold']) byId(id).addEventListener('input',render);
+byId('reset').addEventListener('click',()=>{
+  if (mode==='iou') {
+    byId('x').value=132;
+    byId('y').value=77;
+  } else byId('threshold').value=50;
+  render();
+});
+const chapterNav=document.querySelector('.side');
+const chapterSections=[...chapterNav.querySelectorAll('a')].map(link=>({
+  link,
+  section:byId(link.hash.slice(1))
+}));
+const pageHeader=document.querySelector('header');
+let activeLink;
+let highlightFrame=0;
+function highlight() {
+  highlightFrame=0;
+  const readingLine=pageHeader.getBoundingClientRect().bottom+48;
+  let current=chapterSections[0];
+  for (const entry of chapterSections) {
+    if (entry.section.getBoundingClientRect().top>readingLine) break;
+    current=entry;
+  }
+  const root=document.documentElement;
+  if (root.scrollHeight>window.innerHeight && root.scrollHeight-window.innerHeight-window.scrollY<=2) {
+    current=chapterSections.at(-1);
+  }
+  if (activeLink===current.link) return;
+  activeLink?.removeAttribute('aria-current');
+  activeLink=current.link;
+  activeLink.setAttribute('aria-current','location');
+  if (chapterNav.scrollWidth>chapterNav.clientWidth) {
+    const navBounds=chapterNav.getBoundingClientRect();
+    const bounds=activeLink.getBoundingClientRect();
+    if (bounds.left<navBounds.left) chapterNav.scrollLeft+=bounds.left-navBounds.left;
+    if (bounds.right>navBounds.right) chapterNav.scrollLeft+=bounds.right-navBounds.right;
+  }
+}
+function scheduleHighlight() {
+  if (!highlightFrame) highlightFrame=requestAnimationFrame(highlight);
+}
+window.addEventListener('scroll',scheduleHighlight,{passive:true});
+window.addEventListener('resize',scheduleHighlight);
+window.addEventListener('hashchange',scheduleHighlight);
+window.addEventListener('pageshow',scheduleHighlight);
+highlight();
+selectMode('iou');
+
+</script>
+</body></html>

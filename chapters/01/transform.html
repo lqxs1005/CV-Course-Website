@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>图像灰度与几何变换</title><style>
+:root{--ink:#142543;--muted:#536581;--blue:#214cba;--line:#dce4f2;--paper:#fff;--bg:#f5f8fe}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--blue);text-underline-offset:.22em}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ef9638;outline-offset:4px}
+header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}.bar{max-width:1360px;padding:13px clamp(16px,4vw,56px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{color:var(--ink);font-weight:750;text-decoration:none}.brand span{display:inline-grid;place-items:center;background:var(--blue);color:white;border-radius:9px;width:36px;height:36px;margin-right:10px;font-size:13px}.topnav{display:flex;gap:18px}.topnav a{font-size:14px;text-decoration:none}
+.layout{max-width:1360px;margin:auto;padding:34px clamp(16px,4vw,56px) 60px;display:grid;grid-template-columns:195px minmax(0,1fr);gap:36px}.side{position:sticky;top:100px;align-self:start;border-right:1px solid var(--line);padding:12px 16px 12px 0}.side strong{display:block;margin:0 12px 13px;font-size:14px;color:var(--muted)}.side a{display:block;text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:8px;font-size:14px}.side a:hover,.side a[aria-current]{color:var(--blue);background:#e6edff}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:28px;padding:clamp(22px,4vw,42px);background:#eaf1ff;border:1px solid #d6e3ff;border-radius:22px}.eyebrow{font-size:14px;letter-spacing:.08em;font-weight:750;color:var(--blue)}h1{font-size:clamp(40px,6vw,72px);line-height:1.09;margin:8px 0 17px;letter-spacing:-.045em}h2{font-size:clamp(24px,4vw,34px);line-height:1.3;margin:0 0 16px}h3{line-height:1.45;margin:0 0 8px}p{margin:0 0 12px}p:last-child{margin-bottom:0}.hero p{color:#354966}.hero figure{margin:0}.hero img{width:100%;display:block;border-radius:12px}.hero figcaption,.source{font-size:13px;color:var(--muted);margin-top:7px}.action{display:inline-block;margin-top:8px;border-radius:8px;padding:8px 15px;background:var(--blue);color:white;font-weight:650;text-decoration:none}
+section{margin-top:22px;padding:clamp(17px,4vw,32px);border:1px solid var(--line);background:white;border-radius:17px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}.card{background:#f5f8ff;border:1px solid #e4ebf9;border-radius:12px;padding:15px}.tag{font-size:14px;color:var(--blue);font-weight:700}.formula{padding:12px 15px;background:#edf3ff;border-left:3px solid #3b6bd9;border-radius:5px;margin:12px 0}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}caption{text-align:left;font-weight:700;padding-bottom:6px}td,th{padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf3ff}li+li{margin-top:5px}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs button,.reset{padding:6px 12px;border-radius:8px;border:1px solid #bbcbe9;background:white;color:var(--blue)}.tabs [aria-pressed=true]{background:var(--blue);color:#fff}.demo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(180px,1fr);gap:17px;align-items:start}.demo canvas{display:block;width:100%;height:auto;border-radius:10px;background:#edf3fe;touch-action:pan-y}.demo canvas.drag-enabled{touch-action:none;cursor:grab}.controls{padding:13px;background:#f5f8ff;border-radius:10px}.controls label{display:block;font-size:14px;font-weight:700}.controls input{width:100%;accent-color:var(--blue)}.metric{font-size:20px;font-weight:760;margin-bottom:8px}.controls .source{margin-bottom:10px}.lab-links{display:flex;flex-wrap:wrap;gap:8px 18px}.footer{margin-top:22px;color:var(--muted);font-size:14px}
+@media(max-width:940px){.layout{grid-template-columns:150px minmax(0,1fr);gap:19px}.hero{gap:16px;padding:23px}}
+@media(max-width:720px){.layout{display:block;padding-top:14px}.side{position:static;border:0;display:flex;gap:4px;overflow:auto;padding:0 0 13px}.side strong{display:none}.side a{white-space:nowrap}.hero{grid-template-columns:1fr 1fr}.demo{grid-template-columns:1fr}}
+@media(max-width:520px){.hero,.grid{grid-template-columns:1fr}.hero img{max-height:235px;object-fit:contain;background:white}.topnav{gap:8px}.brand span{margin-right:5px}.bar{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.demo-links{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:13px}
+.demo-link{display:inline-block;padding:4px 10px;border-radius:6px;background:#e5edff;color:#214cba;font-weight:650;font-size:14px;text-decoration:none}
+.demo-link:hover{text-decoration:underline}
+.lab-demo{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.lab-demo:target{border-color:var(--blue);box-shadow:0 0 0 2px #e5edff}
+.lab-demo .tabs{flex-wrap:wrap}
+.lab-stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:15px;margin-bottom:12px}
+.lab-stage canvas{width:100%;height:auto;background:#eef3fc;border-radius:8px}
+@media(max-width:600px){.lab-stage{grid-template-columns:1fr}}
+
+.labmain{max-width:1000px;margin:auto;padding:30px 18px}.result{margin:15px 0 0}.result img{display:block;max-width:100%;max-height:510px;margin:auto;object-fit:contain}.tabs{flex-wrap:wrap}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3ff;padding:12px}[hidden]{display:none!important}
+</style><style>
+.course-header{position:sticky;top:0;z-index:10;background:white;border-bottom:1px solid #dce4f2;padding:0}
+.course-header nav{display:flex;gap:6px;align-items:center;overflow-x:auto;max-width:1360px;margin:auto;padding:9px 16px}
+.course-header a{flex:none;white-space:nowrap;padding:6px 10px;border-radius:7px;font-size:14px;color:#214cba;text-decoration:none}
+.course-header a[aria-current],.course-header a:hover{background:#e5edff}
+.course-return{display:block;max-width:1000px;margin:0 auto;padding:12px 18px 0}
+</style><link rel="stylesheet" href="../../assets/course-refinements.css"><link rel="stylesheet" href="../../assets/course-ui.css"><header class="course-header"><nav aria-label="全站导航"><a class="course-brand" href="../../index.html" aria-label="计算机视觉课程首页"><span class="course-monogram">CV</span><span class="course-brand-name">计算机视觉<small>VISUAL COMPUTING</small></span></a><a href="../../index.html">首页</a><a href="index.html" aria-current="page">第一章</a><a href="../02/index.html">第二章</a><a href="../03/index.html">第三章</a><a href="../04/index.html">第四章</a><a href="../05/index.html">第五章</a><a href="../06/index.html">第六章</a></nav></header><div class="course-return"><a href="index.html#labs">返回本章实验目录</a></div>
+ <main class="labmain"><div class="hero" style="display:block"><div class="eyebrow">上机 1 · 实验 2</div><h1>图像灰度与几何变换</h1><p>比较灰度、几何、融合和伽马操作的输出。</p></div>
+ <nav class="tabs" aria-label="实验小节"><a href="#algorithm">算法分析</a><a href="#code">关键代码</a><a href="#demo">实验结果</a></nav><section id="algorithm"><h2>算法分析与理解</h2><h3>灰度映射</h3><p>灰度反转用 s=255−r。线性拉伸和压缩用 s=kr+b，再限制到 0–255。查找表一次计算 256 个输入及其输出。</p><h3>坐标变换与插值</h3><p>平移、旋转、镜像改变坐标。最近邻取一个源像素，双线性取周围四个源像素做加权。三对不共线的点可以确定仿射矩阵。固定输出画布会产生空边或裁剪。</p><h3>融合与 Gamma</h3><p>融合先统一尺寸，再按 α 和 1−α 加权。Gamma 对归一化亮度 r 执行 s=r^γ，低于 1 提亮中间调，高于 1 压暗中间调。</p></section>
+ <section id="code"><h2>关键代码</h2><p>以下为实验中的实现片段，按步骤阅读。变量及输入由完整实验程序提供。</p><details open><summary>灰度化｜对 BGR 加权并与 OpenCV 对照</summary><pre><code>for y in range(h):
+    for x in range(w):
+        b, g, r = map(int, img[y, x])
+        gray[y, x] = round(.114*b+.587*g+.299*r)
+gray_cv = cv.cvtColor(img, cv.COLOR_BGR2GRAY)</code></pre></details><details><summary>线性变换｜用 LUT 实现逐灰度映射</summary><pre><code>def linear_trans(img, k, b=0):
+    lut = np.arange(256, dtype=np.float32)*k+b
+    lut = np.clip(np.round(lut), 0, 255)
+    return cv.LUT(img, lut.astype(np.uint8))</code></pre></details><details><summary>平移、旋转与镜像｜矩阵或 flip 作用于坐标</summary><pre><code>M = np.float32([[1, 0, tx], [0, 1, ty]])
+shifted = cv.warpAffine(img, M, (w, h))
+M = cv.getRotationMatrix2D((w/2, h/2), angle, 1)
+rotated = cv.warpAffine(img, M, (w, h))
+vertical = cv.flip(img, 0)
+horizontal = cv.flip(img, 1)</code></pre></details><details><summary>缩放｜选择目标宽高和插值</summary><pre><code>small = cv.resize(img, (200, 300),
+                  interpolation=cv.INTER_NEAREST)
+large = cv.resize(img, (800, 600),
+                  interpolation=cv.INTER_LINEAR)</code></pre></details><details><summary>仿射｜由三对点求 2×3 矩阵</summary><pre><code>M = cv.getAffineTransform(src, dst)
+result = cv.warpAffine(img, M, (w, h))</code></pre></details><details><summary>融合｜尺寸统一后加权</summary><pre><code>resized = cv.resize(img2, (w1, h1),
+                    interpolation=cv.INTER_LINEAR)
+result = cv.addWeighted(img1, alpha,
+                        resized, 1-alpha, 0)</code></pre></details></section><section id="demo"><h2>实验结果</h2><p>切换按钮，查看最终实验报告中的实跑图。</p><div class="tabs"><button type="button" aria-pressed="true" data-image="assets/report/transform-1.webp">线性灰度变换</button><button type="button" aria-pressed="false" data-image="assets/report/transform-2.webp">平移旋转与镜像</button><button type="button" aria-pressed="false" data-image="assets/report/transform-3.webp">缩放插值</button><button type="button" aria-pressed="false" data-image="assets/report/transform-4.webp">三点仿射</button><button type="button" aria-pressed="false" data-image="assets/report/transform-5.webp">异分辨率融合</button><button type="button" aria-pressed="false" data-image="assets/report/transform-6.webp">Gamma 效果</button><button type="button" aria-pressed="false" data-image="assets/report/transform-7.webp">Gamma 曲线</button></div><div id="results" aria-live="polite"><figure class="result" ><img src="assets/report/transform-1.webp" alt="线性灰度变换" loading="lazy"><figcaption><strong>线性灰度变换</strong><p>手写灰度与 OpenCV 输出最大差为 1。反转交换明暗，拉伸可能把部分高亮截断到 255。</p></figcaption></figure><figure class="result" hidden><img src="assets/report/transform-2.webp" alt="平移旋转与镜像" loading="lazy"><figcaption><strong>平移旋转与镜像</strong><p>黑区来自坐标变换后的空白，超出原画布的内容会被裁掉。</p></figcaption></figure><figure class="result" hidden><img src="assets/report/transform-3.webp" alt="缩放插值" loading="lazy"><figcaption><strong>缩放插值</strong><p>最近邻输出 200×300，双线性输出 800×600。两组尺寸不同，观察时应同时区分插值与宽高比的影响。</p></figcaption></figure><figure class="result" hidden><img src="assets/report/transform-4.webp" alt="三点仿射" loading="lazy"><figcaption><strong>三点仿射</strong><p>三点对应使图像倾斜并改变形状。仿射可保持直线和平行关系。</p></figcaption></figure><figure class="result" hidden><img src="assets/report/transform-5.webp" alt="异分辨率融合" loading="lazy"><figcaption><strong>异分辨率融合</strong><p>先将第二张图缩放到第一张图尺寸。提高哪张图的权重，哪张图的细节就更明显。</p></figcaption></figure><figure class="result" hidden><img src="assets/report/transform-6.webp" alt="Gamma 效果" loading="lazy"><figcaption><strong>Gamma 效果</strong><p>对照 pout 的中间调，γ 小于 1 的图更亮。</p></figcaption></figure><figure class="result" hidden><img src="assets/report/transform-7.webp" alt="Gamma 曲线" loading="lazy"><figcaption><strong>Gamma 曲线</strong><p>曲线过两个端点。γ 小于 1 的曲线位于恒等线之上，大于 1 时位于其下。</p></figcaption></figure></div></section>
+ <section><h2>效果分析</h2><p>手写灰度化与 OpenCV 的最大像素差为 1。固定画布会裁去移出边界的内容。近邻插值采用 200×300，双线性插值采用 800×600。不同尺寸的输入先对齐宽高，再按不同权重融合。Gamma 小于 1 时提亮中间调，大于 1 时压暗。</p></section><footer class="course-footnote"><span>CV · 计算机视觉</span><span>理解原理 · 观察结果 · 动手实践</span></footer></main><script>
+const buttons=[...document.querySelectorAll('[data-image]')];
+const figures=[...document.querySelectorAll('#results figure')];
+buttons.forEach((button,index)=>button.addEventListener('click',()=>{
+  buttons.forEach((item,i)=>{
+    item.setAttribute('aria-pressed',String(i===index));
+    figures[i].hidden=i!==index;
+  });
+}));
+</script></html>

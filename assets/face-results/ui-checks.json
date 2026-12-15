@@ -1,0 +1,9 @@
+{
+  "initial_render": true,
+  "register_two_samples": true,
+  "recognize_known": true,
+  "reject_unknown": true,
+  "delete_all_identity_samples": true,
+  "isolated_database": true,
+  "method": "Streamlit AppTest; not browser visual verification"
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "output": "faster-000456.jpg",
+    "input": "input-000456.jpg",
+    "label": "000456.jpg · 保留 2 项检测",
+    "detections": [
+      {
+        "box_xyxy": [
+          84.78,
+          44.75,
+          432.79,
+          309.1
+        ],
+        "category_id": 6,
+        "category": "bus",
+        "score": 0.993821
+      },
+      {
+        "box_xyxy": [
+          127.1,
+          116.81,
+          180.92,
+          161.4
+        ],
+        "category_id": 1,
+        "category": "person",
+        "score": 0.985883
+      }
+    ]
+  },
+  {
+    "output": "faster-000542.jpg",
+    "input": "input-000542.jpg",
+    "label": "000542.jpg · 保留 1 项检测",
+    "detections": [
+      {
+        "box_xyxy": [
+          15.35,
+          6.28,
+          493.77,
+          356.44
+        ],
+        "category_id": 17,
+        "category": "cat",
+        "score": 0.960834
+      }
+    ]
+  }
+]

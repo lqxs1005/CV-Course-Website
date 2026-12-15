@@ -1,0 +1,575 @@
+[
+  {
+    "output": "mask_rcnn_12283150_12d37e6389_z_prediction.jpg",
+    "input": "12283150_12d37e6389_z.jpg",
+    "label": "12283150_12d37e6389_z.jpg · 33 个实例",
+    "detections": [
+      {
+        "class_id": 3,
+        "class_name": "car",
+        "score": 0.997615,
+        "box_yxyx": [
+          246,
+          374,
+          293,
+          429
+        ],
+        "mask_pixels": 2017
+      },
+      {
+        "class_id": 10,
+        "class_name": "traffic light",
+        "score": 0.995258,
+        "box_yxyx": [
+          140,
+          326,
+          195,
+          350
+        ],
+        "mask_pixels": 993
+      },
+      {
+        "class_id": 1,
+        "class_name": "person",
+        "score": 0.994543,
+        "box_yxyx": [
+          207,
+          155,
+          232,
+          168
+        ],
+        "mask_pixels": 146
+      },
+      {
+        "class_id": 3,
+        "class_name": "car",
+        "score": 0.994508,
+        "box_yxyx": [
+          283,
+          139,
+          364,
+          231
+        ],
+        "mask_pixels": 5639
+      },
+      {
+        "class_id": 10,
+        "class_name": "traffic light",
+        "score": 0.990992,
+        "box_yxyx": [
+          166,
+          272,
+          192,
+          282
+        ],
+        "mask_pixels": 190
+      },
+      {
+        "class_id": 3,
+        "class_name": "car",
+        "score": 0.987516,
+        "box_yxyx": [
+          237,
+          473,
+          274,
+          500
+        ],
+        "mask_pixels": 609
+      },
+      {
+        "class_id": 3,
+        "class_name": "car",
+        "score": 0.986598,
+        "box_yxyx": [
+          238,
+          0,
+          284,
+          34
+        ],
+        "mask_pixels": 1292
+      },
+      {
+        "class_id": 10,
+        "class_name": "traffic light",
+        "score": 0.986279,
+        "box_yxyx": [
+          181,
+          455,
+          208,
+          466
+        ],
+        "mask_pixels": 201
+      },
+      {
+        "class_id": 3,
+        "class_name": "car",
+        "score": 0.985992,
+        "box_yxyx": [
+          226,
+          287,
+          254,
+          318
+        ],
+        "mask_pixels": 635
+      },
+      {
+        "class_id": 10,
+        "class_name": "traffic light",
+        "score": 0.978013,
+        "box_yxyx": [
+          278,
+          306,
+          306,
+          319
+        ],
+        "mask_pixels": 281
+      },
+      {
+        "class_id": 3,
+        "class_name": "car",
+        "score": 0.974598,
+        "box_yxyx": [
+          227,
+          328,
+          251,
+          352
+        ],
+        "mask_pixels": 442
+      },
+      {
+        "class_id": 10,
+        "class_name": "traffic light",
+        "score": 0.974037,
+        "box_yxyx": [
+          277,
+          328,
+          304,
+          342
+        ],
+        "mask_pixels": 291
+      },
+      {
+        "class_id": 10,
+        "class_name": "traffic light",
+        "score": 0.971123,
+        "box_yxyx": [
+          141,
+          298,
+          194,
+          323
+        ],
+        "mask_pixels": 1130
+      },
+      {
+        "class_id": 10,
+        "class_name": "traffic light",
+        "score": 0.962584,
+        "box_yxyx": [
+          165,
+          254,
+          190,
+          268
+        ],
+        "mask_pixels": 285
+      },
+      {
+        "class_id": 3,
+        "class_name": "car",
+        "score": 0.94754,
+        "box_yxyx": [
+          223,
+          272,
+          249,
+          297
+        ],
+        "mask_pixels": 327
+      },
+      {
+        "class_id": 1,
+        "class_name": "person",
+        "score": 0.939418,
+        "box_yxyx": [
+          217,
+          409,
+          243,
+          419
+        ],
+        "mask_pixels": 171
+      },
+      {
+        "class_id": 1,
+        "class_name": "person",
+        "score": 0.930142,
+        "box_yxyx": [
+          198,
+          25,
+          243,
+          42
+        ],
+        "mask_pixels": 460
+      },
+      {
+        "class_id": 3,
+        "class_name": "car",
+        "score": 0.920264,
+        "box_yxyx": [
+          212,
+          256,
+          230,
+          278
+        ],
+        "mask_pixels": 210
+      },
+      {
+        "class_id": 1,
+        "class_name": "person",
+        "score": 0.893644,
+        "box_yxyx": [
+          199,
+          188,
+          214,
+          195
+        ],
+        "mask_pixels": 57
+      },
+      {
+        "class_id": 1,
+        "class_name": "person",
+        "score": 0.884129,
+        "box_yxyx": [
+          213,
+          446,
+          238,
+          455
+        ],
+        "mask_pixels": 88
+      },
+      {
+        "class_id": 1,
+        "class_name": "person",
+        "score": 0.87008,
+        "box_yxyx": [
+          219,
+          423,
+          244,
+          433
+        ],
+        "mask_pixels": 161
+      },
+      {
+        "class_id": 1,
+        "class_name": "person",
+        "score": 0.868779,
+        "box_yxyx": [
+          215,
+          400,
+          239,
+          410
+        ],
+        "mask_pixels": 122
+      },
+      {
+        "class_id": 10,
+        "class_name": "traffic light",
+        "score": 0.859789,
+        "box_yxyx": [
+          183,
+          361,
+          200,
+          370
+        ],
+        "mask_pixels": 108
+      },
+      {
+        "class_id": 1,
+        "class_name": "person",
+        "score": 0.858472,
+        "box_yxyx": [
+          222,
+          416,
+          242,
+          423
+        ],
+        "mask_pixels": 70
+      },
+      {
+        "class_id": 10,
+        "class_name": "traffic light",
+        "score": 0.848979,
+        "box_yxyx": [
+          172,
+          244,
+          187,
+          253
+        ],
+        "mask_pixels": 98
+      },
+      {
+        "class_id": 3,
+        "class_name": "car",
+        "score": 0.841092,
+        "box_yxyx": [
+          211,
+          103,
+          233,
+          129
+        ],
+        "mask_pixels": 432
+      },
+      {
+        "class_id": 1,
+        "class_name": "person",
+        "score": 0.835473,
+        "box_yxyx": [
+          198,
+          222,
+          215,
+          232
+        ],
+        "mask_pixels": 85
+      },
+      {
+        "class_id": 3,
+        "class_name": "car",
+        "score": 0.833588,
+        "box_yxyx": [
+          196,
+          174,
+          206,
+          187
+        ],
+        "mask_pixels": 99
+      },
+      {
+        "class_id": 3,
+        "class_name": "car",
+        "score": 0.813636,
+        "box_yxyx": [
+          212,
+          284,
+          222,
+          303
+        ],
+        "mask_pixels": 119
+      },
+      {
+        "class_id": 1,
+        "class_name": "person",
+        "score": 0.789898,
+        "box_yxyx": [
+          206,
+          432,
+          238,
+          441
+        ],
+        "mask_pixels": 152
+      },
+      {
+        "class_id": 3,
+        "class_name": "car",
+        "score": 0.748806,
+        "box_yxyx": [
+          217,
+          283,
+          228,
+          305
+        ],
+        "mask_pixels": 150
+      },
+      {
+        "class_id": 3,
+        "class_name": "car",
+        "score": 0.734824,
+        "box_yxyx": [
+          207,
+          281,
+          217,
+          300
+        ],
+        "mask_pixels": 101
+      },
+      {
+        "class_id": 10,
+        "class_name": "traffic light",
+        "score": 0.707667,
+        "box_yxyx": [
+          165,
+          48,
+          192,
+          57
+        ],
+        "mask_pixels": 172
+      }
+    ]
+  },
+  {
+    "output": "mask_rcnn_2383514521_1fc8d7b0de_z_prediction.jpg",
+    "input": "2383514521_1fc8d7b0de_z.jpg",
+    "label": "2383514521_1fc8d7b0de_z.jpg · 4 个实例",
+    "detections": [
+      {
+        "class_id": 24,
+        "class_name": "giraffe",
+        "score": 0.999535,
+        "box_yxyx": [
+          102,
+          184,
+          350,
+          272
+        ],
+        "mask_pixels": 10459
+      },
+      {
+        "class_id": 23,
+        "class_name": "zebra",
+        "score": 0.9995,
+        "box_yxyx": [
+          231,
+          267,
+          366,
+          435
+        ],
+        "mask_pixels": 9481
+      },
+      {
+        "class_id": 24,
+        "class_name": "giraffe",
+        "score": 0.989071,
+        "box_yxyx": [
+          191,
+          0,
+          284,
+          24
+        ],
+        "mask_pixels": 1380
+      },
+      {
+        "class_id": 20,
+        "class_name": "cow",
+        "score": 0.903272,
+        "box_yxyx": [
+          164,
+          134,
+          196,
+          174
+        ],
+        "mask_pixels": 870
+      }
+    ]
+  },
+  {
+    "output": "mask_rcnn_3862500489_6fd195d183_z_prediction.jpg",
+    "input": "3862500489_6fd195d183_z.jpg",
+    "label": "3862500489_6fd195d183_z.jpg · 9 个实例",
+    "detections": [
+      {
+        "class_id": 1,
+        "class_name": "person",
+        "score": 0.999872,
+        "box_yxyx": [
+          176,
+          152,
+          481,
+          309
+        ],
+        "mask_pixels": 18351
+      },
+      {
+        "class_id": 1,
+        "class_name": "person",
+        "score": 0.999554,
+        "box_yxyx": [
+          116,
+          80,
+          191,
+          114
+        ],
+        "mask_pixels": 1081
+      },
+      {
+        "class_id": 39,
+        "class_name": "tennis racket",
+        "score": 0.998992,
+        "box_yxyx": [
+          333,
+          74,
+          399,
+          201
+        ],
+        "mask_pixels": 4315
+      },
+      {
+        "class_id": 1,
+        "class_name": "person",
+        "score": 0.994633,
+        "box_yxyx": [
+          116,
+          210,
+          221,
+          249
+        ],
+        "mask_pixels": 2224
+      },
+      {
+        "class_id": 39,
+        "class_name": "tennis racket",
+        "score": 0.977504,
+        "box_yxyx": [
+          150,
+          72,
+          168,
+          88
+        ],
+        "mask_pixels": 158
+      },
+      {
+        "class_id": 6,
+        "class_name": "bus",
+        "score": 0.961726,
+        "box_yxyx": [
+          91,
+          2,
+          152,
+          59
+        ],
+        "mask_pixels": 2936
+      },
+      {
+        "class_id": 3,
+        "class_name": "car",
+        "score": 0.945729,
+        "box_yxyx": [
+          116,
+          161,
+          147,
+          199
+        ],
+        "mask_pixels": 902
+      },
+      {
+        "class_id": 1,
+        "class_name": "person",
+        "score": 0.882821,
+        "box_yxyx": [
+          113,
+          237,
+          143,
+          254
+        ],
+        "mask_pixels": 261
+      },
+      {
+        "class_id": 1,
+        "class_name": "person",
+        "score": 0.882645,
+        "box_yxyx": [
+          101,
+          317,
+          141,
+          339
+        ],
+        "mask_pixels": 495
+      }
+    ]
+  }
+]

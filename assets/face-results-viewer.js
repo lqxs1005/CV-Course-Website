@@ -13,6 +13,8 @@
     const sample = visible[index];
     if (!sample) return;
     find('face-result-image').src = '../../assets/face-results/' + sample.preview;
+    find('face-original-image').src = '../../assets/face-results/' + sample.preview.replace('test-', 'original-').replace('.jpg', '.png');
+    find('face-original-image').alt = '原始合成人脸输入：' + sample.identity;
     find('face-result-image').alt = sample.identity + '：' + (sample.correct ? '识别正确' : '识别失败') + '，实际 RetinaFace 检测框';
     find('face-result-kind').textContent = sample.known ? '已登记身份 / HELD-OUT TEST' : '未知身份 / HELD-OUT TEST';
     find('face-result-title').textContent = sample.identity;

@@ -1,4 +1,5 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人脸识别系统与实测结果 · 综合项目</title><style>
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>人脸识别系统与实测结果 · 综合项目</title><style>
 :root{--ink:#142543;--muted:#536581;--blue:#214cba;--line:#dce4f2;--paper:#fff;--bg:#f5f8fe}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--blue);text-underline-offset:.22em}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ef9638;outline-offset:4px}
 header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}.bar{max-width:1360px;padding:13px clamp(16px,4vw,56px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{color:var(--ink);font-weight:750;text-decoration:none}.brand span{display:inline-grid;place-items:center;background:var(--blue);color:white;border-radius:9px;width:36px;height:36px;margin-right:10px;font-size:13px}.topnav{display:flex;gap:18px}.topnav a{font-size:14px;text-decoration:none}
@@ -30,87 +31,81 @@ section{margin-top:22px;padding:clamp(17px,4vw,32px);border:1px solid var(--line
 .course-header a{flex:none;white-space:nowrap;padding:6px 10px;border-radius:7px;font-size:14px;color:#214cba;text-decoration:none}
 .course-header a[aria-current],.course-header a:hover{background:#e5edff}
 .course-return{display:block;max-width:1000px;margin:0 auto;padding:12px 18px 0}
-</style><link rel="stylesheet" href="../../assets/course-refinements.css"><link rel="stylesheet" href="../../assets/course-ui.css"><link rel="stylesheet" href="../../assets/face-project.css"><link rel="stylesheet" href="../../assets/face-results.css"><header class="course-header"><nav aria-label="全站导航"><a class="course-brand" href="../../index.html" aria-label="计算机视觉课程首页"><span class="course-monogram">CV</span><span class="course-brand-name">计算机视觉<small>VISUAL COMPUTING</small></span></a><a href="../../index.html">首页</a><a href="../01/index.html">第一章</a><a href="../02/index.html">第二章</a><a href="../03/index.html">第三章</a><a href="../04/index.html">第四章</a><a href="index.html" aria-current="page">第五章</a><a href="../06/index.html">第六章</a></nav></header><div class="course-return"><a href="index.html#labs">返回第五章</a></div><main class="labmain face-project measured-project" id="face-project">
-  <div class="hero project-hero" style="display:block">
-    <div class="eyebrow">CAPSTONE PROJECT · 第五章综合项目</div>
-    <h1>人脸识别系统<br><span>从原理，到实测。</span></h1>
-    <p>把 RetinaFace 检测、对齐与 FaceNet512 特征连接成完整系统，完成身份登记、图片识别、未知身份拒识和图库管理。</p>
-    <div class="project-hero-actions"><a class="action" href="#project-evidence">查看逐图识别结果 ↗</a><a href="#project-summary">下载项目与运行说明 →</a></div>
-    <div class="project-scope"><span>真实模型推理</span><span>合成人脸数据</span><span>独立测试集</span></div>
-  </div>
-  <nav class="project-jump" aria-label="综合项目目录"><a href="#project-workbench">01 系统流程</a><a href="#project-design">02 实验设计</a><a href="#project-metrics">03 实测指标</a><a href="#project-evidence">04 逐图结果</a><a href="#project-diagnosis">05 失败分析</a><a href="#project-summary">06 运行与下载</a></nav>
-
-  <section id="project-workbench">
-    <div class="project-section-head"><div><span class="section-kicker">THE COMPLETE PIPELINE</span><h2>01 · 从输入图片到识别结果</h2></div><span class="project-label">RetinaFace + FaceNet512</span></div>
-    <ol class="measured-flow">
-      <li><span>01 / INPUT</span><h3>读入图片</h3><p>纠正 EXIF 朝向，转为 RGB，并限制图片大小。</p></li>
-      <li><span>02 / DETECT</span><h3>检测与对齐</h3><p>RetinaFace 定位人脸与关键点，DeepFace 按眼部位置对齐。</p></li>
-      <li><span>03 / EMBED</span><h3>提取特征</h3><p>FaceNet512 生成 512 维特征，经 L2 归一化后用于比较。</p></li>
-      <li><span>04 / MATCH</span><h3>检索与拒识</h3><p>取图库中最高余弦相似度，达到阈值返回身份，否则返回未知。</p></li>
-    </ol>
-    <div class="measured-two"><div><h3>登记路径</h3><p>单人图片 → 特征向量 → SQLite 图库。同一标签可添加多个样本；无脸或多脸图片不能用于登记。</p></div><div><h3>识别路径</h3><p>逐脸提取特征 → 遍历登记样本 → 阈值判断。输出检测框、身份标签和相似度；图库管理可删除指定身份的全部样本。</p></div></div>
-    <p class="project-note">本页读取已完成的实测记录，不接收上传图片或在浏览器中运行模型。实际登记与推理在下载的 Python 系统中完成。<a href="facenet.html">回顾 FaceNet 实验</a> · <a href="retinaface.html">回顾 RetinaFace 实验</a></p>
-  </section>
-
-  <section id="project-design">
-    <div class="project-section-head"><div><span class="section-kicker">DATA & PROTOCOL</span><h2>02 · 先划分数据，再校准阈值</h2></div><span class="project-label">20 个虚拟身份 · 120 张图片</span></div>
-    <p>使用 Microsoft DigiFace-1M 合成人脸。每个登记身份取 3 张样本；用于校准与测试的图片互不重叠，两个集合中的未知身份也完全不同。</p>
-    <div class="tablewrap"><table><thead><tr><th>数据用途</th><th>虚拟身份与图片索引</th><th>数量</th></tr></thead><tbody>
-      <tr><td>登记图库</td><td>000–009，索引 0–2</td><td>30 张</td></tr>
-      <tr><td>校准：已登记身份</td><td>000–009，索引 3–5</td><td>30 张</td></tr>
-      <tr><td>校准：未知身份</td><td>010–014，索引 0–2</td><td>15 张</td></tr>
-      <tr><td>测试：已登记身份</td><td>000–009，索引 6–8</td><td>30 张</td></tr>
-      <tr><td>测试：未知身份</td><td>015–019，索引 0–2</td><td>15 张</td></tr>
-    </tbody></table></div>
-    <p>固定阈值 <strong>0.688344</strong> 仅由校准集选择：最大化已登记身份正确识别率与未知拒识率的均值；并列时优先较低误接纳，再选择并列候选阈值的中点。测试集不参与调参。</p>
-    <details><summary>数据来源、许可与复现记录</summary><p>本次官方 ZIP 地址连接失败，实际从 <a href="https://huggingface.co/datasets/lhoestq/digiface1m_720k">Hugging Face 的 lhoestq 副本</a>提取小样本。已校验提取文件的 ZIP CRC 并记录 SHA-256，但没有独立验证与上游完整 ZIP 的一致性。</p><p><a href="https://github.com/microsoft/DigiFace1M">Microsoft DigiFace-1M 官方项目</a> · Bae et al., WACV 2023。许可为 Microsoft R-UDA v1.0，仅供非商业研究。<a href="../../assets/face-results/DigiFace1M-LICENSE.txt">阅读完整许可</a> · <a href="../../assets/face-results/manifest.json" download>下载数据划分与校验记录</a>。</p></details>
-  </section>
-
-  <section id="project-metrics">
-    <div class="project-section-head"><div><span class="section-kicker">MEASURED, HELD-OUT RESULTS</span><h2>03 · 独立测试集上的实际表现</h2></div><span class="project-label">固定校准阈值</span></div>
-    <div class="measured-stats">
-      <div><span>已登记身份正确识别</span><strong>20 / 30</strong><small>66.7% · 10 张被误拒为未知</small></div>
-      <div><span>未知身份正确拒识</span><strong>15 / 15</strong><small>本次未知身份误接纳 0 张</small></div>
-      <div><span>单脸检测与编码成功</span><strong>120 / 120</strong><small>登记、校准与测试图片合计</small></div>
-    </div>
-    <div class="measured-caution"><strong>如何理解这些数字</strong><p>这是小规模合成人脸功能验证，不能代表真实场景准确率。15 张未知图片中零次误接纳，不代表总体误接纳率为零；10 张误拒说明当前识别性能仍有改进空间。</p></div>
-    <div class="tablewrap"><table><thead><tr><th>检查项目</th><th>实际记录</th><th>解释</th></tr></thead><tbody>
-      <tr><td>已登记身份接受后的错认</td><td>0 张</td><td>20 张正确接受，另外 10 张判为未知</td></tr>
-      <tr><td>测试图片处理失败</td><td>0 / 45</td><td>处理失败不会算作正确拒识</td></tr>
-      <tr><td>平均检测、对齐和编码耗时</td><td>约 1.183 秒 / 图</td><td>不含模型加载、读图和图库检索</td></tr>
-      <tr><td>额外多脸输入</td><td>检测到 2 张人脸</td><td>由两张合成人脸组成，分别输出身份与未知</td></tr>
-      <tr><td>无脸输入与图库操作</td><td>通过</td><td>无脸拒绝；写入、重开、查询和删除均通过</td></tr>
-      <tr><td>Streamlit 界面操作</td><td>通过</td><td>实际登记两张样本、识别已知与未知、删除全部样本</td></tr>
-    </tbody></table></div>
-    <p class="project-note">运行环境：Mac Apple Silicon · Python 3.12.16 · TensorFlow 2.16.2。界面流程使用 Streamlit AppTest 验证，未进行浏览器视觉或移动端兼容实测。<a href="../../assets/face-results/report.json" download>下载完整实测 JSON →</a></p>
-  </section>
-
-  <section id="project-evidence">
-    <div class="project-section-head"><div><span class="section-kicker">EXPLORE ALL 45 TEST IMAGES</span><h2>04 · 逐图查看识别结果</h2></div><span class="project-label">实际测试图与检测框</span></div>
-    <div class="measured-controls"><label for="face-filter">查看范围<select id="face-filter"><option value="all">全部测试样本（45）</option><option value="known">已登记身份（30）</option><option value="unknown">未知身份（15）</option><option value="failed">失败样本（10）</option></select></label><label for="face-sample">选择测试图片<select id="face-sample"></select></label></div>
-    <div class="measured-viewer"><figure><img id="face-result-image" src="../../assets/face-results/test-00.jpg" alt="合成人脸测试图片及检测框" width="336" height="336"><figcaption>绿框：识别判断正确 · 红框：识别判断失败。框的位置均来自 RetinaFace；颜色表示识别结果，不表示定位质量。</figcaption></figure><div><span class="section-kicker" id="face-result-kind">已登记身份</span><h3 id="face-result-title">synthetic_000</h3><dl class="measured-record" aria-live="polite"><dt>真实类别</dt><dd id="face-result-truth">synthetic_000</dd><dt>预测类别</dt><dd id="face-result-prediction">synthetic_000</dd><dt>最近登记身份</dt><dd id="face-result-nearest">synthetic_000</dd><dt>余弦相似度</dt><dd id="face-result-score">0.785922</dd><dt>固定阈值</dt><dd>0.688344</dd><dt>识别判断</dt><dd id="face-result-status">正确</dd></dl><p id="face-result-explanation">正在读取实测记录。</p><div class="measured-buttons"><button type="button" id="face-result-prev">上一张</button><output id="face-result-position" aria-live="polite">1 / 45</output><button type="button" id="face-result-next">下一张</button></div></div></div>
-    <p class="project-note">相似度是与最近登记样本的余弦相似度，不是身份概率。此处只切换已保存的实测记录，不改变阈值或重新运行推理。</p>
-    <details><summary>额外多脸处理结果</summary><figure class="measured-multi"><img src="../../assets/face-results/multi-face.png" alt="两张合成人脸的实际检测结果：一张识别为登记身份，另一张返回未知" width="336" height="224"><figcaption>检测到 2 张人脸；一张返回 synthetic_000，另一张返回 unknown。此合成拼图属于额外功能检查，不计入 45 张独立测试图片。</figcaption></figure></details>
-    <noscript><p>请启用 JavaScript 切换样本；也可以<a href="../../assets/face-results/report.json">查看完整结果记录</a>。</p></noscript>
-  </section>
-
-  <section id="project-diagnosis">
-    <div class="project-section-head"><div><span class="section-kicker">LEARN FROM THE FAILURES</span><h2>05 · 为什么有 10 张已登记身份被误拒</h2></div><a href="#project-evidence" id="face-show-failures">查看全部失败样本 →</a></div>
-    <div class="measured-two"><div><h3>观察到的现象</h3><p>10 张图片均完成检测和特征提取，但与登记样本的最高相似度低于固定阈值，因此输出未知。部分样本存在明显侧脸或表情变化；没有控制变量实验，不能把失败归结为某一个原因。</p></div><div><h3>下一轮怎样改进</h3><p>增加每个身份的姿态和表情覆盖，检查对齐后的图像，并尝试 ArcFace 对照。若重新选择阈值或登记策略，应使用新的独立测试数据验收，避免反复针对当前测试集调参。</p></div></div>
-    <p>系统尚未加入活体检测，未验证视频跟踪、大规模图库检索或真实人脸场景。展示的重点是完整流程、可复现的实验划分，以及如实分析错误。</p>
-  </section>
-
-  <section id="project-summary">
-    <div class="project-section-head"><div><span class="section-kicker">RUN IT YOURSELF</span><h2>06 · 从网页结果到可运行项目</h2></div><span class="project-label">源码 · 示例数据 · 实测记录</span></div>
-    <div class="measured-two"><div><h3>下载与启动</h3><p>项目包包含代码、120 张合成人脸、示例图库和结果文件；不打包约 200 MB 的预训练权重。首次模型推理会联网下载权重。</p><a class="action" href="../../assets/face-system-project.zip" download>下载课程项目包 ↧</a><p class="project-note">建议 Python 3.12。解压后参照 README 创建环境并运行；仅在自己的电脑演示时，打开终端给出的本地地址。</p></div><div><h3>演示顺序</h3><ol><li>打开系统，在合成示例图库中识别已登记样本。</li><li>切换未知身份图片，观察拒识结果。</li><li>切换“我的实验图库”，给同一身份登记两张图片。</li><li>识别其另一张图片，再删除该身份的全部样本。</li></ol></div></div>
-    <pre><code class="language-bash">python3.12 -m venv .venv
+</style><link href="../../assets/course-refinements.css" rel="stylesheet"/><link href="../../assets/course-ui.css" rel="stylesheet"/><link href="../../assets/face-project.css" rel="stylesheet"/><link href="../../assets/face-results.css" rel="stylesheet"/><link href="../../assets/course-evidence.css" rel="stylesheet"/><header class="course-header"><nav aria-label="全站导航"><a aria-label="计算机视觉课程首页" class="course-brand" href="../../index.html"><span class="course-monogram">CV</span><span class="course-brand-name">计算机视觉<small>VISUAL COMPUTING</small></span></a><a href="../../index.html">首页</a><a href="../01/index.html">第一章</a><a href="../02/index.html">第二章</a><a href="../03/index.html">第三章</a><a href="../04/index.html">第四章</a><a aria-current="page" href="index.html">第五章</a><a href="../06/index.html">第六章</a></nav></header><div class="course-return"><a href="index.html#labs">返回第五章</a></div><main class="labmain face-project measured-project lab-evidence-page" id="face-project">
+<div class="hero project-hero" style="display:block">
+<div class="eyebrow">CAPSTONE PROJECT · 第五章综合项目</div>
+<h1>人脸识别系统<br/><span>从原理，到实测。</span></h1>
+<p>把 RetinaFace 检测、对齐与 FaceNet512 特征连接成完整系统，完成身份登记、图片识别、未知身份拒识和图库管理。</p>
+<div class="project-hero-actions"><a class="action" href="#project-evidence">查看逐图识别结果 ↗</a><a href="#project-summary">下载项目与运行说明 →</a></div>
+<div class="project-scope"><span>真实模型推理</span><span>合成人脸数据</span><span>独立测试集</span></div>
+</div>
+<nav aria-label="综合项目目录" class="project-jump"><a href="#project-workbench">01 系统流程</a><a href="#project-design">02 实验设计</a><a href="#project-metrics">03 实测指标</a><a href="#project-evidence">04 逐图结果</a><a href="#project-diagnosis">05 失败分析</a><a href="#project-summary">06 运行与下载</a></nav>
+<section id="project-workbench">
+<div class="project-section-head"><div><span class="section-kicker">THE COMPLETE PIPELINE</span><h2>01 · 从输入图片到识别结果</h2></div><span class="project-label">RetinaFace + FaceNet512</span></div>
+<ol class="measured-flow">
+<li><span>01 / INPUT</span><h3>读入图片</h3><p>纠正 EXIF 朝向，转为 RGB，并限制图片大小。</p></li>
+<li><span>02 / DETECT</span><h3>检测与对齐</h3><p>RetinaFace 定位人脸与关键点，DeepFace 按眼部位置对齐。</p></li>
+<li><span>03 / EMBED</span><h3>提取特征</h3><p>FaceNet512 生成 512 维特征，经 L2 归一化后用于比较。</p></li>
+<li><span>04 / MATCH</span><h3>检索与拒识</h3><p>取图库中最高余弦相似度，达到阈值返回身份，否则返回未知。</p></li>
+</ol>
+<div class="measured-two"><div><h3>登记路径</h3><p>单人图片 → 特征向量 → SQLite 图库。同一标签可添加多个样本；无脸或多脸图片不能用于登记。</p></div><div><h3>识别路径</h3><p>逐脸提取特征 → 遍历登记样本 → 阈值判断。输出检测框、身份标签和相似度；图库管理可删除指定身份的全部样本。</p></div></div>
+<p class="project-note">本页读取已完成的实测记录，不接收上传图片或在浏览器中运行模型。实际登记与推理在下载的 Python 系统中完成。<a href="facenet.html">回顾 FaceNet 实验</a> · <a href="retinaface.html">回顾 RetinaFace 实验</a></p>
+</section>
+<section id="project-design">
+<div class="project-section-head"><div><span class="section-kicker">DATA &amp; PROTOCOL</span><h2>02 · 先划分数据，再校准阈值</h2></div><span class="project-label">20 个虚拟身份 · 120 张图片</span></div>
+<p>使用 Microsoft DigiFace-1M 合成人脸。每个登记身份取 3 张样本；用于校准与测试的图片互不重叠，两个集合中的未知身份也完全不同。</p>
+<div class="tablewrap"><table><thead><tr><th>数据用途</th><th>虚拟身份与图片索引</th><th>数量</th></tr></thead><tbody>
+<tr><td>登记图库</td><td>000–009，索引 0–2</td><td>30 张</td></tr>
+<tr><td>校准：已登记身份</td><td>000–009，索引 3–5</td><td>30 张</td></tr>
+<tr><td>校准：未知身份</td><td>010–014，索引 0–2</td><td>15 张</td></tr>
+<tr><td>测试：已登记身份</td><td>000–009，索引 6–8</td><td>30 张</td></tr>
+<tr><td>测试：未知身份</td><td>015–019，索引 0–2</td><td>15 张</td></tr>
+</tbody></table></div>
+<p>固定阈值 <strong>0.688344</strong> 仅由校准集选择：最大化已登记身份正确识别率与未知拒识率的均值；并列时优先较低误接纳，再选择并列候选阈值的中点。测试集不参与调参。</p>
+<details><summary>数据来源、许可与复现记录</summary><p>本次官方 ZIP 地址连接失败，实际从 <a href="https://huggingface.co/datasets/lhoestq/digiface1m_720k">Hugging Face 的 lhoestq 副本</a>提取小样本。已校验提取文件的 ZIP CRC 并记录 SHA-256，但没有独立验证与上游完整 ZIP 的一致性。</p><p><a href="https://github.com/microsoft/DigiFace1M">Microsoft DigiFace-1M 官方项目</a> · Bae et al., WACV 2023。许可为 Microsoft R-UDA v1.0，仅供非商业研究。<a href="../../assets/face-results/DigiFace1M-LICENSE.txt">阅读完整许可</a> · <a download="" href="../../assets/face-results/manifest.json">下载数据划分与校验记录</a>。</p></details>
+</section>
+<section id="project-metrics">
+<div class="project-section-head"><div><span class="section-kicker">MEASURED, HELD-OUT RESULTS</span><h2>03 · 独立测试集上的实际表现</h2></div><span class="project-label">固定校准阈值</span></div>
+<div class="measured-stats">
+<div><span>已登记身份正确识别</span><strong>20 / 30</strong><small>66.7% · 10 张被误拒为未知</small></div>
+<div><span>未知身份正确拒识</span><strong>15 / 15</strong><small>本次未知身份误接纳 0 张</small></div>
+<div><span>单脸检测与编码成功</span><strong>120 / 120</strong><small>登记、校准与测试图片合计</small></div>
+</div>
+<div class="measured-caution"><strong>如何理解这些数字</strong><p>这是小规模合成人脸功能验证，不能代表真实场景准确率。15 张未知图片中零次误接纳，不代表总体误接纳率为零；10 张误拒说明当前识别性能仍有改进空间。</p></div>
+<div class="tablewrap"><table><thead><tr><th>检查项目</th><th>实际记录</th><th>解释</th></tr></thead><tbody>
+<tr><td>已登记身份接受后的错认</td><td>0 张</td><td>20 张正确接受，另外 10 张判为未知</td></tr>
+<tr><td>测试图片处理失败</td><td>0 / 45</td><td>处理失败不会算作正确拒识</td></tr>
+<tr><td>平均检测、对齐和编码耗时</td><td>约 1.183 秒 / 图</td><td>不含模型加载、读图和图库检索</td></tr>
+<tr><td>额外多脸输入</td><td>检测到 2 张人脸</td><td>由两张合成人脸组成，分别输出身份与未知</td></tr>
+<tr><td>无脸输入与图库操作</td><td>通过</td><td>无脸拒绝；写入、重开、查询和删除均通过</td></tr>
+<tr><td>Streamlit 界面操作</td><td>通过</td><td>实际登记两张样本、识别已知与未知、删除全部样本</td></tr>
+</tbody></table></div>
+<p class="project-note">运行环境：Mac Apple Silicon · Python 3.12.16 · TensorFlow 2.16.2。界面流程使用 Streamlit AppTest 验证，未进行浏览器视觉或移动端兼容实测。<a download="" href="../../assets/face-results/report.json">下载完整实测 JSON →</a></p>
+</section>
+<section id="project-evidence">
+<div class="project-section-head"><div><span class="section-kicker">EXPLORE ALL 45 TEST IMAGES</span><h2>04 · 逐图查看识别结果</h2></div><span class="project-label">实际测试图与检测框</span></div>
+<div class="measured-controls"><label for="face-filter">查看范围<select id="face-filter"><option value="all">全部测试样本（45）</option><option value="known">已登记身份（30）</option><option value="unknown">未知身份（15）</option><option value="failed">失败样本（10）</option></select></label><label for="face-sample">选择测试图片<select id="face-sample"></select></label></div>
+<div class="measured-viewer"><div class="face-source-pair"><figure><span class="face-pair-label">原始输入</span><img alt="原始合成人脸输入：synthetic_000" height="112" id="face-original-image" src="../../assets/face-results/original-00.png" width="112"/></figure><figure><span class="face-pair-label">检测与识别输出</span><img alt="合成人脸测试图片及检测框" height="336" id="face-result-image" src="../../assets/face-results/test-00.jpg" width="336"/><figcaption>绿框：识别判断正确 · 红框：识别判断失败。框的位置均来自 RetinaFace；颜色表示识别结果，不表示定位质量。</figcaption></figure></div><div><span class="section-kicker" id="face-result-kind">已登记身份</span><h3 id="face-result-title">synthetic_000</h3><dl aria-live="polite" class="measured-record"><dt>真实类别</dt><dd id="face-result-truth">synthetic_000</dd><dt>预测类别</dt><dd id="face-result-prediction">synthetic_000</dd><dt>最近登记身份</dt><dd id="face-result-nearest">synthetic_000</dd><dt>余弦相似度</dt><dd id="face-result-score">0.785922</dd><dt>固定阈值</dt><dd>0.688344</dd><dt>识别判断</dt><dd id="face-result-status">正确</dd></dl><p id="face-result-explanation">正在读取实测记录。</p><div class="measured-buttons"><button id="face-result-prev" type="button">上一张</button><output aria-live="polite" id="face-result-position">1 / 45</output><button id="face-result-next" type="button">下一张</button></div></div></div>
+<p class="project-note">相似度是与最近登记样本的余弦相似度，不是身份概率。此处只切换已保存的实测记录，不改变阈值或重新运行推理。</p>
+<details><summary>额外多脸处理结果</summary><figure class="measured-multi"><img alt="两张合成人脸的实际检测结果：一张识别为登记身份，另一张返回未知" height="224" src="../../assets/face-results/multi-face.png" width="336"/><figcaption>检测到 2 张人脸；一张返回 synthetic_000，另一张返回 unknown。此合成拼图属于额外功能检查，不计入 45 张独立测试图片。</figcaption></figure></details>
+<noscript><p>请启用 JavaScript 切换样本；也可以<a href="../../assets/face-results/report.json">查看完整结果记录</a>。</p></noscript>
+</section>
+<section id="project-diagnosis">
+<div class="project-section-head"><div><span class="section-kicker">LEARN FROM THE FAILURES</span><h2>05 · 为什么有 10 张已登记身份被误拒</h2></div><a href="#project-evidence" id="face-show-failures">查看全部失败样本 →</a></div>
+<div class="measured-two"><div><h3>观察到的现象</h3><p>10 张图片均完成检测和特征提取，但与登记样本的最高相似度低于固定阈值，因此输出未知。部分样本存在明显侧脸或表情变化；没有控制变量实验，不能把失败归结为某一个原因。</p></div><div><h3>下一轮怎样改进</h3><p>增加每个身份的姿态和表情覆盖，检查对齐后的图像，并尝试 ArcFace 对照。若重新选择阈值或登记策略，应使用新的独立测试数据验收，避免反复针对当前测试集调参。</p></div></div>
+<p>系统尚未加入活体检测，未验证视频跟踪、大规模图库检索或真实人脸场景。展示的重点是完整流程、可复现的实验划分，以及如实分析错误。</p>
+</section>
+<section id="project-summary">
+<div class="project-section-head"><div><span class="section-kicker">RUN IT YOURSELF</span><h2>06 · 从网页结果到可运行项目</h2></div><span class="project-label">源码 · 示例数据 · 实测记录</span></div>
+<div class="measured-two"><div><h3>下载与启动</h3><p>项目包包含代码、120 张合成人脸、示例图库和结果文件；不打包约 200 MB 的预训练权重。首次模型推理会联网下载权重。</p><a class="action" download="" href="../../assets/face-system-project.zip">下载课程项目包 ↧</a><p class="project-note">建议 Python 3.12。解压后参照 README 创建环境并运行；仅在自己的电脑演示时，打开终端给出的本地地址。</p></div><div><h3>演示顺序</h3><ol><li>打开系统，在合成示例图库中识别已登记样本。</li><li>切换未知身份图片，观察拒识结果。</li><li>切换“我的实验图库”，给同一身份登记两张图片。</li><li>识别其另一张图片，再删除该身份的全部样本。</li></ol></div></div>
+<pre><code class="language-bash">python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-lock.txt
 python -m streamlit run app.py --server.address 127.0.0.1</code></pre>
-    <p class="project-note">静态网站提供结果查看与项目下载。让其他访问者在线上传并推理，需要单独部署后端；本页没有连接个人电脑的本地服务。</p>
-  </section>
-  <footer class="course-footnote"><span>CV · 第五章综合项目</span><a href="index.html#project">返回第五章 →</a></footer>
+<p class="project-note">静态网站提供结果查看与项目下载。让其他访问者在线上传并推理，需要单独部署后端；本页没有连接个人电脑的本地服务。</p>
+</section>
+<footer class="course-footnote"><span>CV · 第五章综合项目</span><a href="index.html#project">返回第五章 →</a></footer>
 </main>
 <script src="../../assets/face-results-data.js"></script>
 <script src="../../assets/face-results-viewer.js"></script>
-</html>
+<script src="../../assets/course-evidence.js"></script></html>

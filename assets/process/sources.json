@@ -1,0 +1,121 @@
+{
+  "description": "Source hashes and exported process records; local paths omitted.",
+  "sources": [
+    {
+      "file": "cat.png",
+      "sha256": "04966e8f7c62d58cec85ec6ddaaff87e51c564ff9ea4eaefffd87a4de68f20b9"
+    },
+    {
+      "file": "lena.png",
+      "sha256": "496e51bbe9630d77775a31a5678f97ad493b435e0e035b39af6cf6e60ddc627b"
+    },
+    {
+      "file": "pout.tif",
+      "sha256": "57a90757b4b13893f20938dbce299108ac7c9f50084d206ab222610f8dce95c9"
+    },
+    {
+      "file": "exp1_01.py",
+      "sha256": "7d9d0fd259c4bc4e5b6ee2aba228872ced6d4c4159d09fdf571b9ecd0cf86392"
+    },
+    {
+      "file": "exp2_01.py",
+      "sha256": "9505288ea8e4e35176347e98c75f17563ce9ae8e9c43684f73ab8ba222f44549"
+    },
+    {
+      "file": "exp2_04.py",
+      "sha256": "bed79b2bc8ec808a68ae019e9aa0a3ebd59a9620da825f254beaafb13078b6c7"
+    },
+    {
+      "file": "exp_smoothing.py",
+      "sha256": "7b2d1a7d0b67aa8f8d54adfa8e04b741e8a3ca35f05c62a81d2acf326a57af2b"
+    },
+    {
+      "file": "exp_gradient.py",
+      "sha256": "ac9877c3394966a89d2456ecc5abbd750dba150b3d8e5a5b6657308791cadb95"
+    },
+    {
+      "file": "meanShift.ipynb",
+      "sha256": "23156c595d5838917c43202b359c6cb504ba77a9a112e562bc8a4b34c7a4beec"
+    },
+    {
+      "file": "exp_stitch.py",
+      "sha256": "8205adff799228ffd995e1fa6a9eec37247646f85247a17960eb738d98ca9a70"
+    },
+    {
+      "file": "in1.png",
+      "sha256": "ccb0236299c0e9f9b1aa92416e1397381c971ef0dd6b5175abfa3f79eb74dbdc"
+    },
+    {
+      "file": "in2.png",
+      "sha256": "374eb1604055f5dca45a0f0e811ebd9ad805477faed7f07bbcfc9bbf2d4e3484"
+    },
+    {
+      "file": "slic.py",
+      "sha256": "f28a75d7249e820ab4b77720b83bb195b86ec6f6c66b73e462159dca07098a92"
+    },
+    {
+      "file": "lenna_M40_K500_loop0.png",
+      "sha256": "22708720f0b2c1330824cc5ef73d60301c7353b547f9f241f9863efefe76ad72"
+    },
+    {
+      "file": "lenna_M40_K500_loop1.png",
+      "sha256": "0c259989b08abadd338cf6877586574e9089a703b21275ff7974ce6bc3e4ad9e"
+    },
+    {
+      "file": "lenna_M40_K500_loop2.png",
+      "sha256": "d4c429155f278655ee57491e4f7f349024cd2d2e6d9d64369bb03d0f7c3f0923"
+    },
+    {
+      "file": "lenna_M40_K500_loop3.png",
+      "sha256": "922dcb7c91f292810c8256300c7b9c1b244dddfa50841e755dfce2e0ba675651"
+    },
+    {
+      "file": "lenna_M40_K500_loop4.png",
+      "sha256": "2ea3b525f72e5d01cb9e2f083749a9dff0c3754b7404ffa25258d1062d7cae37"
+    },
+    {
+      "file": "lenna_M40_K500_loop5.png",
+      "sha256": "d9ab81a72a090e60338c7c9ec7cd8acc080447d87752dc854c8caaa92e35fb67"
+    },
+    {
+      "file": "lenna_M40_K500_loop6.png",
+      "sha256": "190ca46e061f09d37732978839aec1cd63629d85078b62345b7cbbd89ebdceef"
+    },
+    {
+      "file": "lenna_M40_K500_loop7.png",
+      "sha256": "2a9e185dfb0b81c6c1e238d1f5d2b03ff47cb6a9d21e9ee717c5d0ca5b7c063a"
+    },
+    {
+      "file": "lenna_M40_K500_loop8.png",
+      "sha256": "2a9e185dfb0b81c6c1e238d1f5d2b03ff47cb6a9d21e9ee717c5d0ca5b7c063a"
+    },
+    {
+      "file": "lenna_M40_K500_loop9.png",
+      "sha256": "2a9e185dfb0b81c6c1e238d1f5d2b03ff47cb6a9d21e9ee717c5d0ca5b7c063a"
+    },
+    {
+      "file": "CannyEdgeDetector.ipynb",
+      "sha256": "97d428260de1338fe9748aa6214ebdb0fa0a161988884171b1d07b09ee59baa8"
+    },
+    {
+      "file": "history.csv",
+      "sha256": "0f9ef37652716bde540e290d24c220349e9ca45623d366a13b02378d4779f544"
+    },
+    {
+      "file": "history.csv",
+      "sha256": "a8f3b1356e228d763ce10ac38600929c95a440a7a5de9d52b50c813ce0e421e9"
+    },
+    {
+      "file": "bovw_feature_compare.py",
+      "sha256": "49336dcfd9631f3a22a2b69b32bbddbe60f0a111fddcf47d11c2430afe97b141"
+    },
+    {
+      "file": "SIFT-histograms.npz",
+      "sha256": "8d8ece51f8cc5402f4baa77ec3a75ec7b4a30510b0e837be6638b2af86636c95"
+    },
+    {
+      "file": "SIFT-predictions.csv",
+      "sha256": "6f07b2ce5481c57e511114f1a4ec9da6473ad7ebd6c8bdb9e5544b43ab6e7166"
+    }
+  ]
+}
